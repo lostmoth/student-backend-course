@@ -1,0 +1,874 @@
+{
+  "info": {
+    "_postman_id": "806a0bf3-2f95-4b23-8c45-b0224b4a0361",
+    "name": "Lab3 Routing Params",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58361984",
+    "_collection_link": "https://go.postman.co/collection/58361984-806a0bf3-2f95-4b23-8c45-b0224b4a0361?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "task",
+      "item": [
+        {
+          "name": "all movies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "movie by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid movie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies/999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "movie actors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/genres/Триллер/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "Триллер",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid genre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/genres/вась/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "genres",
+                "вась",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies/abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?search=бойц",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "бойц"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sort",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?sort=rating&order=desc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "rating"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid sort",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?sort=some",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "some"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?sort=year&order=some",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "year"
+                },
+                {
+                  "key": "order",
+                  "value": "some"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?page=2&limit=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?page=-1&limit=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?page=1&limit=-1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?filter=director:Кристофер Нолан",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "director:Кристофер Нолан"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?filter=title:Бойцовский клуб",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "title:Бойцовский клуб"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "multi query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies?search=и&filter=rating:8.7&sort=year&order=desc&page=1&limit=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "и"
+                },
+                {
+                  "key": "filter",
+                  "value": "rating:8.7"
+                },
+                {
+                  "key": "sort",
+                  "value": "year"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "related",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movies/2/related",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movies",
+                "2",
+                "related"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cinema movies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cinemas/1/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cinemas",
+                "1",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cinema movie by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cinemas/1/movies/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cinemas",
+                "1",
+                "movies",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid cinema id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cinemas/abc/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cinemas",
+                "abc",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cinema not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cinemas/999/movies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cinemas",
+                "999",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invalid cinema movie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cinemas/1/movies/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cinemas",
+                "1",
+                "movies",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "wildcard 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/anything-else",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "anything-else"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "500",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/test-error",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "test-error"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "get cities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cities id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities/999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "400",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities/abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "area",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities/1/area",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities",
+            "1",
+            "area"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "country cities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities?search=Москва",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "Москва"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sort",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities?sort=population&order=desc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "population"
+            },
+            {
+              "key": "order",
+              "value": "desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities/1/details",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities",
+            "1",
+            "details"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "country and city",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/countries/Россия/cities/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "countries",
+            "Россия",
+            "cities",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "404_2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "invalid sort",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "invalid page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities?page=0",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "invalid order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities?sort=name&order=hello",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "name"
+            },
+            {
+              "key": "order",
+              "value": "hello"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "invalid limit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/cities?page=1&limit=101",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "cities"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "101"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
